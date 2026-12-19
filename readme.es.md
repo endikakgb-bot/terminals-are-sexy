@@ -1,6 +1,6 @@
 [![Terminals_Are_Sexy_Logo](https://camo.githubusercontent.com/e9d11666cb60e6a6781dd8676ac06b9a1233bdfcbb603ac60eccd5f5c1a8ed33/68747470733a2f2f7765622e617263686976652e6f72672f7765622f323031373038323032303130313369665f2f687474703a2f2f6e696b6f6c61736b616d612e6d652f636f6e74656e742f696d616765732f323031372f30322f7465726d696e616c735f6172655f736578792e706e67)
 
-# Terminals Are Sexy [![Awesome](https://cdn.rawgit.com/sindresorhus/awesome/d7305f38d29fed78fa85652e3a63e154dd8e8829/media/badge.svg)](https://github.com/sindresorhus/awesome)
+# Terminals Are Sexy [![Awesome](https://awesome.re/badge.svg)](https://github.com/sindresorhus/awesome)
 
 > Una lista seleccionada de frameworks, plugins y recursos para la terminal, para amantes de la línea de comandos.
 
@@ -8,7 +8,6 @@
 
 Visita mi [blog](https://nikolaskama.me/) y sígueme en [Twitter](https://twitter.com/nikolaskama).
 
-[![Build Status](https://travis-ci.org/k4m4/terminals-are-sexy.svg?branch=master)](https://travis-ci.org/k4m4/terminals-are-sexy)
 [![GitHub Stars](https://img.shields.io/github/stars/k4m4/terminals-are-sexy.svg)](https://github.com/k4m4/terminals-are-sexy/stargazers)
 
 
@@ -41,7 +40,7 @@ Visita mi [blog](https://nikolaskama.me/) y sígueme en [Twitter](https://twitte
 
 ## Shells
 
-*Frameworks, plugins y recursos sexis para tu sexy shell.*
+*Frameworks, plugins y recursos sexis para tu shell sexy.*
 
 ### Shells base
 
@@ -60,7 +59,7 @@ Visita mi [blog](https://nikolaskama.me/) y sígueme en [Twitter](https://twitte
 * [antigen](https://github.com/zsh-users/antigen) - Gestor de plugins para zsh, inspirado en oh-my-zsh y vundle.
 * [dotzsh](https://github.com/dotphiles/dotzsh) - Framework para zsh impulsado por la comunidad.
 * [liquidprompt](https://github.com/nojhan/liquidprompt) - Prompt adaptativo, completo y cuidadosamente diseñado para Bash y Zsh.
-* [oh-my-zsh](https://github.com/robbyrussell/oh-my-zsh) - Encantador framework impulsado por la comunidad para gestionar tu configuración de zsh.
+* [oh-my-zsh](https://github.com/ohmyzsh/ohmyzsh) - Encantador framework impulsado por la comunidad para gestionar tu configuración de zsh.
 * [powerlevel9k](https://github.com/bhilburn/powerlevel9k) - Tema powerline para ZSH, increíble y superflexible.
 * [prezto](https://github.com/sorin-ionescu/prezto) - Framework de configuración para Zsh.
 * [pumice](https://github.com/ryutamaki/pumice) - Gestor de plugins ligero para zsh.
@@ -70,7 +69,7 @@ Visita mi [blog](https://nikolaskama.me/) y sígueme en [Twitter](https://twitte
 * [zgen](https://github.com/tarjoilija/zgen) - Gestor de plugins ligero y sencillo para ZSH.
 * [zilsh](https://github.com/zilsh/zilsh) - Sistema de configuración de Zsh pensado para usuarios avanzados, que sigue el enfoque sencillo de vim-pathogen.
 * [zim](https://github.com/Eriner/zim) - Framework de configuración de Zsh rapidísimo, con extensiones modulares.
-* [zinit](https://github.com/zdharma/zinit) - Gestor de plugins flexible para Zsh, con fpath limpio, informes, gestión de autocompletado, modo turbo y servicios.
+* [zinit](https://github.com/zdharma-continuum/zinit) - Gestor de plugins flexible para Zsh, con fpath limpio, informes, gestión de autocompletado, modo turbo y servicios.
 * [zoppo](https://github.com/zoppo/zoppo) - Framework de configuración "lisiado" para Zsh.
 * [zplug](https://github.com/zplug/zplug) - Gestor de plugins de nueva generación para zsh.
 * [zpm](https://github.com/zpm-zsh/zpm) - Gestor de plugins para zsh parecido a vim-plug.
@@ -89,7 +88,7 @@ Visita mi [blog](https://nikolaskama.me/) y sígueme en [Twitter](https://twitte
 * [bash-it](https://github.com/Bash-it/bash-it) - Colección de comandos y scripts de Bash de la comunidad.
 * [bash-powerline](https://github.com/riobard/bash-powerline) - Prompt de Bash al estilo powerline, escrito solo en Bash.
 * [bash-sensible](https://github.com/mrzool/bash-sensible) - Un intento de valores por defecto más sensatos para Bash.
-* [bashtrap](https://github.com/barryclark/bashstrap) - Forma rápida de darle un buen aspecto a la terminal de OSX.
+* [bashstrap](https://github.com/barryclark/bashstrap) - Forma rápida de darle un buen aspecto a la terminal de OSX.
 * [hstr](https://github.com/dvorka/hstr) - Caja de sugerencias del historial de Bash.
 * [liquidprompt](https://github.com/nojhan/liquidprompt) - Prompt adaptativo, completo y cuidadosamente diseñado para Bash y Zsh.
 
@@ -115,7 +114,7 @@ Visita mi [blog](https://nikolaskama.me/) y sígueme en [Twitter](https://twitte
 
 *Sexis emuladores de terminal de terceros.*
 
-* [Alacritty](https://github.com/jwilm/alacritty) - Emulador de terminal multiplataforma acelerado por GPU.
+* [Alacritty](https://github.com/alacritty/alacritty) - Emulador de terminal multiplataforma acelerado por GPU.
 * [Cmder](https://github.com/cmderdev/cmder) - Encantador paquete de emulador de consola para Windows.
 * [ConEmu](https://github.com/Maximus5/ConEmu) - Terminal personalizable para Windows con pestañas, divisiones, modo desplegable al estilo Quake y más.
 * [ConsoleZ](https://github.com/cbucher/console) - Mejora de la ventana de consola de Windows. Es un fork del proyecto [Console](https://sourceforge.net/projects/console).
@@ -123,7 +122,7 @@ Visita mi [blog](https://nikolaskama.me/) y sígueme en [Twitter](https://twitte
 * [GNOME Terminal](https://wiki.gnome.org/Apps/Terminal) - Emulador de terminal para GNOME.
 * [GNU Screen](https://www.gnu.org/software/screen/) - Gestor de ventanas a pantalla completa que reparte una terminal física entre varios procesos.
 * [Go2Shell](https://zipzapmac.com/Go2Shell) - Abre una ventana de terminal en la carpeta actual del Finder.
-* [Hyper](https://github.com/zeit/hyper) - Terminal construida con tecnologías web.
+* [Hyper](https://github.com/vercel/hyper) - Terminal construida con tecnologías web.
 * [iTerm2](https://github.com/gnachman/iTerm2) - Emulador de terminal para macOS que hace cosas asombrosas.
 * [KiTTY](http://kitty.9bis.net/) - Fork de la versión 0.70 de PuTTY, el mejor cliente telnet / SSH del mundo.
 * [Konsole](https://konsole.kde.org/) - Emulador de terminal para el entorno de escritorio KDE.
@@ -231,9 +230,9 @@ Visita mi [blog](https://nikolaskama.me/) y sígueme en [Twitter](https://twitte
 * [glances](https://github.com/nicolargo/glances) - Alternativa a top/htop.
 * [googler](https://github.com/jarun/googler) - Busca en Google desde tu terminal.
 * [haxor-news](https://github.com/donnemartin/haxor-news) - Navega por Hacker News como un haxor.
-* [homebrew-cask](https://github.com/caskroom/homebrew-cask) - Flujo de trabajo en la línea de comandos para administrar aplicaciones de macOS distribuidas como binarios.
+* [homebrew-cask](https://github.com/Homebrew/homebrew-cask) - Flujo de trabajo en la línea de comandos para administrar aplicaciones de macOS distribuidas como binarios.
 * [howdoi](https://github.com/gleitz/howdoi) - Respuestas y ejemplos de código al instante desde la línea de comandos.
-* [htop](https://hisham.hm/htop/) - Visor de procesos interactivo y con buena pinta, "sustituto" del comando top.
+* [htop](https://htop.dev/) - Visor de procesos interactivo y con buena pinta, "sustituto" del comando top.
 * [hub](https://hub.github.com/) - Envoltorio de git para la línea de comandos que facilita trabajar con GitHub.
 * [imgp](https://github.com/jarun/imgp) - Redimensionador y rotador de imágenes por lotes, multinúcleo.
 * [jaymock-cli](https://github.com/unmock/jaymock-cli) - Simula una API y genera datos JSON falsos de prueba, directamente desde la terminal.
@@ -282,7 +281,7 @@ Visita mi [blog](https://nikolaskama.me/) y sígueme en [Twitter](https://twitte
 
 *Sexis herramientas para comunicarte desde la línea de comandos.*
 
-* [bitchx](http://www.bitchx.com/) - Cliente de IRC para la terminal, basado en ircII, con muchas funciones y muy configurable.
+* [bitchx](https://github.com/BitchX/BitchX1.3) - Cliente de IRC para la terminal, basado en ircII, con muchas funciones y muy configurable.
 * [centerim](https://www.centerim.org/index.php/Main_Page) - Cliente de mensajería instantánea multiprotocolo para la terminal, con soporte para IRC.
 * [epic](http://www.epicsol.org/) - Cliente de IRC en desarrollo activo desde hace más de 20 años, a lo largo de 5 generaciones.
 * [go-jira](https://github.com/Netflix-Skunkworks/go-jira) - Cliente sencillo de jira para la línea de comandos, escrito en Go.
@@ -304,7 +303,7 @@ Visita mi [blog](https://nikolaskama.me/) y sígueme en [Twitter](https://twitte
 * [/r/osxterminal](https://www.reddit.com/r/osxterminal) - Trucos para usar terminal.app en macOS.
 * [/r/zsh/](https://www.reddit.com/r/zsh/) - Todo sobre zsh.
 * [/r/unixporn/](https://www.reddit.com/r/unixporn/) - Todo sobre unix.
-* [#bash](https://webchat.freenode.net/?channels=bash) - Canal de IRC sobre Bash en freenode.
+* [#bash](https://web.libera.chat/#bash) - Canal de IRC sobre Bash en Libera.Chat.
 * [Stack Overflow](https://stackoverflow.com/questions/tagged/terminal) - Preguntas con la etiqueta terminal.
 
 ### Otras listas sexis
@@ -313,7 +312,7 @@ Visita mi [blog](https://nikolaskama.me/) y sígueme en [Twitter](https://twitte
 
 #### Awesome
 
-* [awesome-devenv](https://github.com/jondot/awesome-devenv) - Lista seleccionada de encantadores scripts y recursos de Bash.
+* [awesome-devenv](https://github.com/jondot/awesome-devenv) - Lista seleccionada de encantadoras herramientas, recursos y shells para un entorno de desarrollo increíble.
 * [awesome-emacs](https://github.com/emacs-tw/awesome-emacs) - Lista hecha por la comunidad de paquetes, bibliotecas y otros recursos útiles para Emacs.
 * [awesome-sysadmin](https://github.com/kahun/awesome-sysadmin) - Lista seleccionada de recursos de código abierto increíbles para administradores de sistemas.
 * [awesome-zsh-plugins](https://github.com/unixorn/awesome-zsh-plugins) - Colección de frameworks, plugins y temas para ZSH, inspirada en las listas awesome que hay por ahí.

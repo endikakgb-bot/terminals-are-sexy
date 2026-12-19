@@ -1,12 +1,13 @@
 [![Terminals_Are_Sexy_Logo](https://camo.githubusercontent.com/e9d11666cb60e6a6781dd8676ac06b9a1233bdfcbb603ac60eccd5f5c1a8ed33/68747470733a2f2f7765622e617263686976652e6f72672f7765622f323031373038323032303130313369665f2f687474703a2f2f6e696b6f6c61736b616d612e6d652f636f6e74656e742f696d616765732f323031372f30322f7465726d696e616c735f6172655f736578792e706e67)
 
-# Terminals Are Sexy [![Awesome](https://cdn.rawgit.com/sindresorhus/awesome/d7305f38d29fed78fa85652e3a63e154dd8e8829/media/badge.svg)](https://github.com/sindresorhus/awesome)
+# Terminals Are Sexy [![Awesome](https://awesome.re/badge.svg)](https://github.com/sindresorhus/awesome)
 
 > A curated list of Terminal frameworks, plugins & resources for CLI lovers.
 
+*[Léelo en español](readme.es.md)*
+
 Check out my [blog](https://nikolaskama.me/) and follow me on [Twitter](https://twitter.com/nikolaskama).
 
-[![Build Status](https://travis-ci.org/k4m4/terminals-are-sexy.svg?branch=master)](https://travis-ci.org/k4m4/terminals-are-sexy)
 [![GitHub Stars](https://img.shields.io/github/stars/k4m4/terminals-are-sexy.svg)](https://github.com/k4m4/terminals-are-sexy/stargazers)
 
 
@@ -23,6 +24,7 @@ Check out my [blog](https://nikolaskama.me/) and follow me on [Twitter](https://
     - [Universal](#universal)
     - [macOS](#macos)
     - [Linux](#linux)
+    - [ChromeOS](#chromeos)
     - [Windows](#windows)
 1. [Text Editors](#text-editors)
 1. [Tools and Plugins](#tools-and-plugins)
@@ -57,7 +59,7 @@ Check out my [blog](https://nikolaskama.me/) and follow me on [Twitter](https://
 * [antigen](https://github.com/zsh-users/antigen) - Plugin manager for zsh, inspired by oh-my-zsh and vundle.
 * [dotzsh](https://github.com/dotphiles/dotzsh) - Community driven framework for zsh.
 * [liquidprompt](https://github.com/nojhan/liquidprompt) - Full-featured & carefully designed adaptive prompt for Bash & Zsh.
-* [oh-my-zsh](https://github.com/robbyrussell/oh-my-zsh) - Delightful community-driven framework for managing your zsh configuration.
+* [oh-my-zsh](https://github.com/ohmyzsh/ohmyzsh) - Delightful community-driven framework for managing your zsh configuration.
 * [powerlevel9k](https://github.com/bhilburn/powerlevel9k) - Super flexible awesome powerline ZSH theme.
 * [prezto](https://github.com/sorin-ionescu/prezto) - Configuration framework for Zsh.
 * [pumice](https://github.com/ryutamaki/pumice) - Lightweight plugin manager for zsh.
@@ -67,7 +69,7 @@ Check out my [blog](https://nikolaskama.me/) and follow me on [Twitter](https://
 * [zgen](https://github.com/tarjoilija/zgen) - Lightweight and simple plugin manager for ZSH.
 * [zilsh](https://github.com/zilsh/zilsh) - Zsh config system that aims to appeal more to power-users and follow the simplistic approach of vim-pathogen.
 * [zim](https://github.com/Eriner/zim) - Zsh configuration framework with blazing speed and modular extensions.
-* [zinit](https://github.com/zdharma/zinit) - Flexible Zsh plugin manager with clean fpath, reports, completion management, turbo mode, services.
+* [zinit](https://github.com/zdharma-continuum/zinit) - Flexible Zsh plugin manager with clean fpath, reports, completion management, turbo mode, services.
 * [zoppo](https://github.com/zoppo/zoppo) - Crippled configuration framework for Zsh.
 * [zplug](https://github.com/zplug/zplug) - Next-generation plugin manager for zsh.
 * [zpm](https://github.com/zpm-zsh/zpm) - Plugin manager for zsh similar to vim-plug.
@@ -76,7 +78,7 @@ Check out my [blog](https://nikolaskama.me/) and follow me on [Twitter](https://
 * [zsh-quickstart-kit](https://github.com/unixorn/zsh-quickstart-kit) - Simple zsh quickstart for using zsh and zgen.
 * [zsh-syntax-highlighting](https://github.com/zsh-users/zsh-syntax-highlighting) - Fish shell like syntax highlighting for Zsh.
 * [zshdb](https://github.com/rocky/zshdb) - ZSH debugger.
-* [ztanesh](https://github.com/miohtama/ztanesh) - Aims to improve your UNIX command line experience and productivity with the the configuration provided by the ztanesh project.
+* [ztanesh](https://github.com/miohtama/ztanesh) - Aims to improve your UNIX command line experience and productivity with the configuration provided by the ztanesh project.
 * [zulu](https://github.com/zulu-zsh/zulu) - Total environment manager for ZSH 5+.
 * [zunit](https://github.com/molovo/zunit) - Powerful unit testing framework for ZSH.
 
@@ -86,16 +88,16 @@ Check out my [blog](https://nikolaskama.me/) and follow me on [Twitter](https://
 * [bash-it](https://github.com/Bash-it/bash-it) - Collection of community Bash commands and scripts.
 * [bash-powerline](https://github.com/riobard/bash-powerline) - Powerline-style Bash prompt in pure Bash script.
 * [bash-sensible](https://github.com/mrzool/bash-sensible) - Attempt at saner Bash defaults.
-* [bashtrap](https://github.com/barryclark/bashstrap) - Quick way to spruce up OSX terminal.
+* [bashstrap](https://github.com/barryclark/bashstrap) - Quick way to spruce up OSX terminal.
 * [hstr](https://github.com/dvorka/hstr) - Bash History Suggest Box.
 * [liquidprompt](https://github.com/nojhan/liquidprompt) - Full-featured & carefully designed adaptive prompt for Bash & Zsh.
 
 ### Git
 
 * [bash-git-prompt](https://github.com/magicmonty/bash-git-prompt) - Informative and fancy Bash prompt for Git users.
-* [git-extra-commands](https://github.com/unixorn/git-extra-commands) - Collection of useful extra commands for git
+* [git-extra-commands](https://github.com/unixorn/git-extra-commands) - Collection of useful extra commands for git.
 * [git-prompt](https://github.com/lvv/git-prompt) - Bash prompt with Git, SVN and HG modules.
-* [git-radar](https://github.com/michaeldfallen/git-radar) - Heads up display for git
+* [git-radar](https://github.com/michaeldfallen/git-radar) - Heads up display for git.
 * [git-sh](https://github.com/rtomayko/git-sh) - Customized Bash environment suitable for Git work.
 * [gittify](https://github.com/momeni/gittify) - Colorful Bash prompt + customized Git aliases.
 * [oh-my-git](https://github.com/arialdomartini/oh-my-git) - Opinionated git prompt for bash and zsh.
@@ -112,7 +114,7 @@ Check out my [blog](https://nikolaskama.me/) and follow me on [Twitter](https://
 
 *Sexy 3rd party terminal emulation applications.*
 
-* [Alacritty](https://github.com/jwilm/alacritty) - Cross-platform, GPU-accelerated terminal emulator.
+* [Alacritty](https://github.com/alacritty/alacritty) - Cross-platform, GPU-accelerated terminal emulator.
 * [Cmder](https://github.com/cmderdev/cmder) - Lovely console emulator package for Windows.
 * [ConEmu](https://github.com/Maximus5/ConEmu) - Customizable Windows terminal with tabs, splits, quake-style and more.
 * [ConsoleZ](https://github.com/cbucher/console) - Windows console window enhancement. It is a fork of [Console](https://sourceforge.net/projects/console) project.
@@ -120,7 +122,7 @@ Check out my [blog](https://nikolaskama.me/) and follow me on [Twitter](https://
 * [GNOME Terminal](https://wiki.gnome.org/Apps/Terminal) - Terminal emulator for GNOME.
 * [GNU Screen](https://www.gnu.org/software/screen/) - Full-screen window manager that multiplexes a physical terminal between several processes.
 * [Go2Shell](https://zipzapmac.com/Go2Shell) - Opens a terminal window to the current directory in Finder.
-* [Hyper](https://github.com/zeit/hyper) - Terminal built on web technologies.
+* [Hyper](https://github.com/vercel/hyper) - Terminal built on web technologies.
 * [iTerm2](https://github.com/gnachman/iTerm2) - Terminal emulator for macOS that does amazing things.
 * [KiTTY](http://kitty.9bis.net/) - Fork from version 0.70 of PuTTY, the best telnet / SSH client in the world.
 * [Konsole](https://konsole.kde.org/) - Terminal emulator for the K Desktop Environment.
@@ -145,7 +147,7 @@ Check out my [blog](https://nikolaskama.me/) and follow me on [Twitter](https://
 
 ### Universal
 
-* [asdf](https://github.com/asdf-vm/asdf) - Extendable version manager with support for Ruby, Node.js, Elixir, Erlang & more
+* [asdf](https://github.com/asdf-vm/asdf) - Extendable version manager with support for Ruby, Node.js, Elixir, Erlang & more.
 * [basher](https://github.com/basherpm/basher) - Package manager for shell scripts.
 * [bpkg](https://www.bpkg.sh/) - JavaScript has npm, Ruby has Gems, Python has pip and now Shell has bpkg.
 * [composer](https://getcomposer.org) - Composer is a package manager for PHP.
@@ -209,15 +211,15 @@ Check out my [blog](https://nikolaskama.me/) and follow me on [Twitter](https://
 * [ack3](https://github.com/beyondgrep/ack3) - Greplike tool, optimized for programmers.
 * [add-gitignore](https://github.com/TejasQ/add-gitignore) - An interactive CLI that generates a .gitignore for your project based on your needs.
 * [asciinema](https://github.com/asciinema/asciinema) - Terminal session recorder.
-* [autojump](https://github.com/wting/autojump) - cd command that learns
+* [autojump](https://github.com/wting/autojump) - cd command that learns.
 * [bcal](https://github.com/jarun/bcal) - Storage conversion and expression calculator.
-* [buku](https://github.com/jarun/Buku) - command-line bookmark manager.
+* [buku](https://github.com/jarun/Buku) - Command-line bookmark manager.
 * [byobu](http://byobu.co/) - Byobu is an open source text-based window manager and terminal multiplexer.
 * [cointop](https://github.com/miguelmota/cointop) - The fastest and most interactive terminal based UI application for tracking cryptocurrencies.
 * [colorls](https://github.com/athityakumar/colorls) - Beautify the terminal's `ls` command, with color and font-awesome icons.
 * [ddgr](https://github.com/jarun/ddgr) - DuckDuckGo from the terminal.
 * [df-show](https://github.com/roberthawdon/dfshow) - Interactive directory and file browser with a similar feel to the `ls` command.
-* [dockly](https://github.com/lirantal/dockly) - Docker console UI and Dashboard for quickly managing and inspecting  Containers and Services.
+* [dockly](https://github.com/lirantal/dockly) - Docker console UI and Dashboard for quickly managing and inspecting Containers and Services.
 * [dry](https://github.com/moncho/dry) - Docker manager for the terminal.
 * [exa](https://github.com/ogham/exa) - Replacement for 'ls' written in Rust.
 * [fselect](https://github.com/jhspetersson/fselect) - 'find' replacement with SQL-like syntax.
@@ -228,9 +230,9 @@ Check out my [blog](https://nikolaskama.me/) and follow me on [Twitter](https://
 * [glances](https://github.com/nicolargo/glances) - top/htop alternative.
 * [googler](https://github.com/jarun/googler) - Search Google from your terminal.
 * [haxor-news](https://github.com/donnemartin/haxor-news) - Browse Hacker News like a haxor.
-* [homebrew-cask](https://github.com/caskroom/homebrew-cask) - CLI workflow for the administration of macOS applications distributed as binaries.
-* [howdoi](https://github.com/gleitz/howdoi) - Instant code answers and examples from the command line
-* [htop](https://hisham.hm/htop/) - Cool looking and interactive process viewer 'replacement' for the top command.
+* [homebrew-cask](https://github.com/Homebrew/homebrew-cask) - CLI workflow for the administration of macOS applications distributed as binaries.
+* [howdoi](https://github.com/gleitz/howdoi) - Instant code answers and examples from the command line.
+* [htop](https://htop.dev/) - Cool looking and interactive process viewer 'replacement' for the top command.
 * [hub](https://hub.github.com/) - Command-line wrapper for git that makes working with GitHub easy.
 * [imgp](https://github.com/jarun/imgp) - Multi-core batch image resizer and rotator.
 * [jaymock-cli](https://github.com/unmock/jaymock-cli) - Mock an API and generate fake JSON test data, right from the terminal.
@@ -238,11 +240,11 @@ Check out my [blog](https://nikolaskama.me/) and follow me on [Twitter](https://
 * [jrnl](https://github.com/maebert/jrnl) - Simple command line journal application that stores your journal in a plain text file.
 * [k](https://github.com/supercrabtree/k) - Directory listings for zsh with git features.
 * [kubebox](https://github.com/astefanutti/kubebox) - Terminal console for Kubernetes.
-* [lexis](https://github.com/k4m4/lexis) - word counting made easy. Retrieve the number of words in a string or stdin.
+* [lexis](https://github.com/k4m4/lexis) - Word counting made easy. Retrieve the number of words in a string or stdin.
 * [lf](https://github.com/gokcehan/lf) - Terminal file manager.
 * [lolcat](https://github.com/busyloop/lolcat) - Rainbows and unicorns!
 * [lunchy](https://github.com/eddiezane/lunchy) - Friendly wrapper for launchctl.
-* [mps-youtube](https://github.com/mps-youtube/mps-youtube) - Terminal based YouTube player and downloader
+* [mps-youtube](https://github.com/mps-youtube/mps-youtube) - Terminal based YouTube player and downloader.
 * [navi](https://github.com/denisidoro/navi) - An interactive cheatsheet tool for the command-line.
 * [neofetch](https://github.com/dylanaraps/neofetch) - Fetches system/theme information in terminal for Linux desktop screenshots. Alternative to screenfetch.
 * [nnn](https://github.com/jarun/nnn) - Tiny, lightning fast, feature-packed file manager.
@@ -264,12 +266,12 @@ Check out my [blog](https://nikolaskama.me/) and follow me on [Twitter](https://
 * [transfer.sh](https://transfer.sh/) - Quickly upload and share files from your shell.
 * [tre](https://github.com/dduan/tre) - Improved `tree` command that knows git, creates shell alias for quick opening, and more!
 * [vifm](https://vifm.info/) - Console file manager with vi key bindings and some ideas from mutt.
-* [wal](https://github.com/dylanaraps/wal) - generate and change colorschemes on the fly.
+* [wal](https://github.com/dylanaraps/wal) - Generate and change colorschemes on the fly.
 * [whereami](https://github.com/rafaelrinaldi/whereami) - Get your geolocation information from the CLI.
 * [wttr.in](https://github.com/chubin/wttr.in) - The right way to check the weather.
 * [yadm](https://yadm.io) - Seamless git-based management of your dotfiles.
-* [youtube-dl](https://rg3.github.io/youtube-dl/) - download videos from YouTube
-* [z](https://github.com/rupa/z) - Tool to jump to folders based on history matching a given regex
+* [youtube-dl](https://rg3.github.io/youtube-dl/) - Download videos from YouTube.
+* [z](https://github.com/rupa/z) - Tool to jump to folders based on history matching a given regex.
 * [z.lua](https://github.com/skywind3000/z.lua) - New cd command that helps you navigate faster by learning your habits.
 * [zoxide](https://github.com/ajeetdsouza/zoxide) - cd anywhere without typing in long paths.
 
@@ -279,7 +281,7 @@ Check out my [blog](https://nikolaskama.me/) and follow me on [Twitter](https://
 
 *Sexy Tools for communicating through the Command Line Interface.*
 
-* [bitchx](http://www.bitchx.com/) - Feature-rich and highly configurable, terminal based IRC client based on ircII.
+* [bitchx](https://github.com/BitchX/BitchX1.3) - Feature-rich and highly configurable, terminal based IRC client based on ircII.
 * [centerim](https://www.centerim.org/index.php/Main_Page) - Terminal based, multi-protocol Instant Messaging client with support for IRC.
 * [epic](http://www.epicsol.org/) - IRC client that has been under active development for 20+ years in 5 generations.
 * [go-jira](https://github.com/Netflix-Skunkworks/go-jira) - Simple jira command line client in Go.
@@ -301,7 +303,7 @@ Check out my [blog](https://nikolaskama.me/) and follow me on [Twitter](https://
 * [/r/osxterminal](https://www.reddit.com/r/osxterminal) - Tips for using terminal.app in macOS.
 * [/r/zsh/](https://www.reddit.com/r/zsh/) - Everything on zsh.
 * [/r/unixporn/](https://www.reddit.com/r/unixporn/) - Everything on unix.
-* [#bash](https://webchat.freenode.net/?channels=bash) - Bash IRC channel on freenode.
+* [#bash](https://web.libera.chat/#bash) - Bash IRC channel on Libera.Chat.
 * [Stack Overflow](https://stackoverflow.com/questions/tagged/terminal) - Terminal tagged questions.
 
 ### Other Sexy Lists
@@ -310,7 +312,7 @@ Check out my [blog](https://nikolaskama.me/) and follow me on [Twitter](https://
 
 #### Awesome
 
-* [awesome-devenv](https://github.com/jondot/awesome-devenv) - Curated list of delightful Bash scripts and resources.
+* [awesome-devenv](https://github.com/jondot/awesome-devenv) - Curated list of delightful tools, resources and shells for an awesome development environment.
 * [awesome-emacs](https://github.com/emacs-tw/awesome-emacs) - Community driven list of useful Emacs packages, libraries and others.
 * [awesome-sysadmin](https://github.com/kahun/awesome-sysadmin) - Curated list of amazingly awesome open source sysadmin resources.
 * [awesome-zsh-plugins](https://github.com/unixorn/awesome-zsh-plugins) - Collection of ZSH frameworks, plugins & themes inspired by the various awesome list collections out there.
