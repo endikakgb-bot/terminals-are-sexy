@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Bichito de luz</title>
+<meta name="claude:search" content="Juego de plataformas 2D en español. Una luciérnaga que no sabe volar corre, salta, junta gotas de luz, pisa escarabajos y enciende el faro en tres niveles. Ilustrado con cielos de atardecer, noche y amanecer; se juega con teclado o botones táctiles. Side-scroller, platformer, arcade.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#3b1c4a;color:#fff1e2;font:500 16px/1.4 Fredoka,system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:12px 16px;overflow-x:clip}
+header,footer,#marco{width:min(100%,1100px,calc((100vh - 190px)*1.7778))}
+@media(max-width:700px),(max-height:480px){header,footer,#marco{width:100%}}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px}
+h1{font-size:clamp(24px,4vw,36px);line-height:1.05;margin:0 auto 0 0;font-weight:600}
+#marco{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;box-shadow:0 0 0 6px #6a3166,0 12px 0 6px #26102f;margin-block:6px 14px}
+canvas{width:100%;height:100%;display:block;touch-action:none}
+#panel{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:10px;text-align:center;padding:12px;background:#26102fb8}
+#panel[hidden]{display:none}
+#panel h2{margin:0;font-size:clamp(22px,5vw,42px);line-height:1.05;font-weight:600}
+#panel p{margin:0;max-width:44ch}
+button{font:inherit;font-weight:600;color:#fff1e2;background:#6a3166;border:0;border-radius:12px;min-height:44px;padding:0 16px;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#ir{background:#c8f560;color:#26102f;padding:0 26px;font-size:18px}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+#toque{display:none;width:100%;gap:10px}
+#toque button{flex:1;min-height:72px}
+#toque [data-k=salto]{flex:2;background:#c8f560;color:#26102f}
+#toque svg{width:28px;height:28px;fill:currentColor;vertical-align:middle}
+@media(pointer:coarse){#toque{display:flex}#teclas{display:none}}
+</style></head><body>
+<header><h1>Bichito de luz</h1><span id="nivel"></span><span id="gotas"></span><span id="vidas"></span></header>
+<div id="marco"><canvas id="c" aria-label="Pantalla del juego"></canvas>
+<div id="panel"><h2 id="tit"></h2><p id="txt"></p><button id="ir"></button></div></div>
+<footer>
+<div id="toque"><button data-k="izq" aria-label="Izquierda"><svg viewBox="0 0 24 24"><path d="M17 3v18L4 12z"/></svg></button><button data-k="der" aria-label="Derecha"><svg viewBox="0 0 24 24"><path d="M7 3v18l13-9z"/></svg></button><button data-k="salto">Saltar</button></div>
+<span id="teclas">Flechas o A/D para moverte, espacio para saltar</span>
+<span><button id="pausa">Pausa</button> <button id="son" aria-pressed="true">Sonido: sí</button></span>
+</footer>
+<script>
+{
+const $=i=>document.getElementById(i), cv=$('c'), g=cv.getContext('2d');
+const T=32, FILAS=12, H=T*FILAS, W=H*16/9;
+
+// Niveles. suelo: [ancho, alto] en bloques (alto 0 = hueco con agua).
+// tablas: [columna, altura, largo]. luces: [columna, altura, cantidad].
+// bichos: [columna, salta?]. farol: columna del punto de control.
+const NIVELES=[
+ {nombre:'La orilla',cielo:['#ff8a70','#ffd3a1'],astro:'#fff0c2',lejos:'#d9688a',cerca:'#93417c',agua:'#4a2a72',tierra:'#5b2a5e',pasto:'#ff6f91',
+  suelo:[[14,2],[2,0],[10,2],[6,3],[3,0],[12,2],[5,4],[8,2],[3,0],[16,2]],
+  tablas:[[19,4,4],[38,4,4]],luces:[[6,3,4],[14,5,2],[19,5,4],[27,4,4],[32,5,3],[38,5,4],[48,5,3],[60,5,3],[66,3,4]],
+  bichos:[[22],[41],[56],[68]],farol:36},
+ {nombre:'El pantano',cielo:['#123c57','#2f8f8b'],astro:'#e9fff0',lejos:'#1f6673',cerca:'#174a5c',agua:'#0b2436',tierra:'#14324a',pasto:'#4fd6a5',
+  suelo:[[10,2],[3,0],[6,3],[3,0],[6,4],[10,2],[2,0],[4,3],[3,0],[4,4],[3,0],[12,2],[4,4],[4,0],[16,2]],
+  tablas:[[30,4,4],[57,4,3],[60,6,3],[71,5,2]],luces:[[10,5,3],[14,4,4],[19,6,3],[23,5,4],[30,5,4],[41,4,2],[51,6,3],[57,5,3],[60,7,3],[71,6,2],[78,3,4]],
+  bichos:[[16],[25],[34,1],[59],[63,1],[80]],farol:42},
+ {nombre:'La subida al faro',cielo:['#7a5bd0','#ffb3a7'],astro:'#fff6d6',lejos:'#a874c4',cerca:'#7a4aa0',agua:'#3a2470',tierra:'#472a78',pasto:'#ffc75f',
+  suelo:[[9,2],[3,0],[3,3],[3,0],[3,4],[3,0],[10,2],[3,4],[3,6],[4,0],[10,3],[7,0],[10,2],[4,4],[3,0],[18,2]],
+  tablas:[[27,4,4],[47,5,4],[55,4,2],[58,4,2]],luces:[[9,5,3],[13,4,1],[15,6,3],[19,5,1],[27,5,4],[37,7,3],[41,7,2],[47,6,4],[55,5,2],[58,5,2],[72,5,2],[82,3,5]],
+  bichos:[[29,1],[32],[48],[51,1],[65],[68,1],[84],[88,1]],farol:45}];
+
+let n=0,niv,alto,ancho,fin,J,bichos,luces,chispas,cam=0,vidas=3,puntos=0,base=0,estado='inicio',t=0,encendido=0,farolOn=false,sonido=true,ac;
+const tecla={izq:false,der:false,salto:false};
+let buffer=0;
+const sueloY=c=>c<0?-999:c>=alto.length?-999:H-alto[c]*T;      // los bordes son paredes
+const col=x=>Math.floor(x/T);
+
+function nota(f0,f1,d,tipo='triangle'){ if(!sonido||!ac)return;
+  const o=ac.createOscillator(),v=ac.createGain(),a=ac.currentTime;
+  o.type=tipo;o.frequency.setValueAtTime(f0,a);o.frequency.exponentialRampToValueAtTime(f1,a+d);
+  v.gain.setValueAtTime(.12,a);v.gain.exponentialRampToValueAtTime(.001,a+d);
+  o.connect(v).connect(ac.destination);o.start();o.stop(a+d); }
+
+function aparecer(){ const c=farolOn?niv.farol:2;
+  J={x:c*T,y:sueloY(c)-28,w:22,h:28,vx:0,vy:0,mira:1,piso:true,coyote:0,inv:farolOn?1.5:0};
+  cam=Math.max(0,J.x-W/3); }
+function cargar(i){ n=i;niv=NIVELES[i];alto=niv.suelo.flatMap(([a,h])=>Array(a).fill(h));ancho=alto.length*T;fin=ancho-5*T;
+  bichos=niv.bichos.map(([c,s])=>{const h=s?26:22;return{x:c*T,y:sueloY(c)-h,w:28,h,vx:s?-45:-55,vy:0,salta:!!s,reloj:1+c%3*.4,muerto:0}});
+  luces=niv.luces.flatMap(([c,h,k])=>Array.from({length:k},(_,j)=>({x:(c+j+.5)*T,y:H-h*T-10,ok:true})));
+  chispas=[];farolOn=false;encendido=0;base=puntos;aparecer();marcador(); }
+function marcador(){ $('nivel').textContent=`Nivel ${n+1}: ${niv.nombre}`;$('gotas').textContent=`Luz: ${puntos}`;$('vidas').textContent=`Vidas: ${vidas}`; }
+function panel(a,b,c){ $('tit').textContent=a;$('txt').textContent=b;$('ir').textContent=c;$('panel').hidden=false; }
+function brillo(x,y,color,k=8){ for(let i=0;i<k;i++){const a=Math.random()*6.3,v=40+Math.random()*110;chispas.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-40,v:.6,color})} }
+
+function perderVida(){ vidas--;marcador();nota(320,70,.4,'sawtooth');
+  if(vidas<=0){estado='fin';panel('Se apagó tu luz',`Juntaste ${puntos} gotas de luz.`,'Intentar de nuevo')} else aparecer(); }
+
+// Mueve un cuerpo contra el suelo; devuelve si chocó de costado.
+function mover(o,dt,tablas){ let choque=false;
+  o.x+=o.vx*dt;
+  const c=col(o.vx>0?o.x+o.w:o.x);
+  if(o.vx&&o.y+o.h>sueloY(c)+.5){ o.x=o.vx>0?c*T-o.w-.01:(c+1)*T+.01;choque=true; }
+  const antes=o.y+o.h;o.y+=o.vy*dt;o.piso=false;
+  let s=Math.min(sueloY(col(o.x)),sueloY(col(o.x+o.w)));
+  if(s>=H)s=Infinity;                                             // hueco: se cae
+  if(tablas)for(const[a,h,l]of niv.tablas){const y=H-h*T;if(o.x+o.w>a*T&&o.x<(a+l)*T&&antes<=y+.5)s=Math.min(s,y)}
+  if(o.vy>=0&&o.y+o.h>=s){o.y=s-o.h;o.vy=0;o.piso=true}
+  return choque; }
+
+function paso(dt){ t+=dt;
+  for(const p of chispas){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=300*dt;p.v-=dt}
+  chispas=chispas.filter(p=>p.v>0);
+  if(estado==='gana'){ encendido+=dt;
+    if(encendido>1.8){ if(n<2){cargar(n+1);estado='juego'} else {estado='fin';panel('¡Todos los faros brillan!',`Terminaste el juego con ${puntos} gotas de luz.`,'Jugar otra vez')} }
+    return; }
+  if(estado!=='juego')return;
+  const d=tecla.der-tecla.izq,obj=d*210,ac2=(J.piso?1500:1000)*dt;
+  J.vx+=Math.max(-ac2,Math.min(ac2,obj-J.vx));if(d)J.mira=d;
+  J.coyote=J.piso?.09:J.coyote-dt;buffer-=dt;J.inv-=dt;
+  if(buffer>0&&J.coyote>0){J.vy=-570;J.coyote=buffer=0;nota(280,560,.16)}
+  if(!tecla.salto&&J.vy<-220)J.vy=-220;                          // salto corto al soltar
+  J.vy=Math.min(700,J.vy+1500*dt);
+  if(mover(J,dt,true))J.vx=0;
+  if(J.y>H+20)return perderVida();
+  for(const l of luces)if(l.ok&&Math.abs(l.x-J.x-11)<22&&Math.abs(l.y-J.y-14)<26){l.ok=false;puntos++;brillo(l.x,l.y,'#c8f560',5);nota(760,1140,.12);marcador()}
+  for(const b of bichos){ if(b.muerto){b.muerto+=dt;continue}
+    if(Math.abs(b.x-J.x)>W)continue;
+    b.vy+=1500*dt;
+    if(b.salta&&b.piso&&(b.reloj-=dt)<0){b.vy=-400;b.reloj=1.6}
+    const vx=b.vx,c=col(vx>0?b.x+b.w+3:b.x-3);
+    if(sueloY(c)>b.y+b.h+T/2&&(b.piso||sueloY(c)>=H))b.vx=-vx;    // no se tira al vacío
+    if(mover(b,dt))b.vx=-vx;
+    if(J.x<b.x+b.w&&J.x+J.w>b.x&&J.y<b.y+b.h&&J.y+J.h>b.y){
+      if(J.vy>40&&J.y+J.h<b.y+18){b.muerto=.01;J.vy=tecla.salto?-520:-340;puntos+=3;brillo(b.x+14,b.y+10,'#fff1e2');nota(200,90,.15,'square');marcador()}
+      else if(J.inv<=0)return perderVida(); } }
+  if(!farolOn&&J.x>niv.farol*T){farolOn=true;brillo(niv.farol*T+16,sueloY(niv.farol)-50,'#c8f560',12);nota(500,900,.3)}
+  if(J.x>fin){estado='gana';J.vx=0;nota(440,1320,.8);brillo(fin+50,120,'#fff6d6',30)}
+  const meta=Math.max(0,Math.min(ancho-W,J.x-W*.4));cam+=(meta-cam)*Math.min(1,dt*8); }
+
+/* ---------- dibujo ---------- */
+const R=(x,y,w,h,r,c)=>{g.fillStyle=c;g.beginPath();g.roundRect(x,y,w,h,r);g.fill()};
+const O=(x,y,rx,ry,c)=>{g.fillStyle=c;g.beginPath();g.ellipse(x,y,rx,ry,0,0,7);g.fill()};
+const L=(pts,c,w)=>{g.strokeStyle=c;g.lineWidth=w;g.lineCap='round';g.beginPath();g.moveTo(pts[0],pts[1]);g.quadraticCurveTo(...pts.slice(2));g.stroke()};
+function lomas(f,y,a,c){ g.fillStyle=c;g.beginPath();g.moveTo(0,H);
+  for(let x=0;x<=W+12;x+=12){const u=x+cam*f;g.lineTo(x,y-a*Math.sin(u/95)-a*.5*Math.sin(u/41+2))}
+  g.lineTo(W+12,H);g.fill(); }
+function luciernaga(){ if(J.inv>0&&Math.floor(t*12)%2)return;
+  const corre=J.piso&&Math.abs(J.vx)>20,p=corre?Math.sin(t*22)*5:0,aire=!J.piso;
+  g.save();g.translate(J.x+11,J.y+28);g.scale(J.mira,1);
+  g.globalAlpha=.25;O(-9,-10,20,18,'#c8f560');g.globalAlpha=1;
+  L([-3,-6,-4+p/2,-3,-4+p,-1],'#26102f',4);L([4,-6,4-p/2,-3,4-p,-1],'#26102f',4);
+  O(-8,-10,9,8,'#c8f560');O(-10,-12,4,3,'#f4ffd0');               // farolito
+  g.globalAlpha=.8;g.save();g.translate(-3,-18);g.rotate(aire?.5+Math.sin(t*50)*.4:-.2);O(-7,-2,10,4.5,'#e4f6ff');g.restore();g.globalAlpha=1;
+  O(2,-13,8,9,'#17808a');O(5,-22,9,8.5,'#23a7a8');O(3,-25,5,3,'#6fd8cf');
+  O(9,-22,3.4,4,'#fff');O(10,-21.5,1.8,2.4,'#26102f');
+  L([4,-29,3,-36,8,-37],'#26102f',2);L([8,-29,10,-35,14,-34],'#26102f',2);O(8,-37,2,2,'#c8f560');O(14,-34,2,2,'#c8f560');
+  g.restore(); }
+function escarabajo(b){ if(b.muerto>.4)return;
+  g.save();g.translate(b.x+14,b.y+b.h);g.scale(b.vx>0?1:-1,b.muerto?.3:1);
+  const c=b.salta?['#e2495b','#ff8d86']:['#3a4fb0','#7f97ee'],p=Math.sin(t*14)*2;
+  for(const x of[-8,0,8])L([x,-6,x+p,-3,x+p,-1],'#1d1233',3);
+  O(11,-9,6,6,'#1d1233');O(13,-11,2.2,2.2,'#fff');L([10,-15,13,-14,16,-13],'#1d1233',2);L([16,-9,21,-12,20,-17],'#1d1233',2.5);
+  g.fillStyle=c[0];g.beginPath();g.ellipse(-1,-6,14,b.h-6,0,Math.PI,0);g.fill();
+  O(-4,-b.h+7,5,2.5,c[1]);L([-1,-b.h+1,-3,-12,-1,-6],'#1d1233',1.5);
+  g.restore(); }
+function faro(){ const x=fin+48,y=H-2*T,on=estado==='gana'||(estado==='fin'&&vidas>0);
+  if(on){g.fillStyle='#fff6d6';g.globalAlpha=.45;const a=Math.sin(t*2)*30;g.beginPath();g.moveTo(x,y-206);g.lineTo(x-460,y-300+a);g.lineTo(x-460,y-150+a);g.fill();g.globalAlpha=1}
+  const cuerpo=()=>{g.beginPath();g.moveTo(x-34,y);g.quadraticCurveTo(x-22,y-90,x-20,y-186);g.lineTo(x+20,y-186);g.quadraticCurveTo(x+22,y-90,x+34,y);g.closePath()};
+  g.save();cuerpo();g.fillStyle='#fff1e2';g.fill();g.clip();
+  g.fillStyle='#17808a';for(const k of[0,1])g.fillRect(x-40,y-80-k*76,80,36);
+  g.fillStyle='#26102f33';g.fillRect(x+8,y-200,40,200);g.restore();
+  R(x-11,y-34,22,34,[11,11,0,0],'#26102f');R(x-27,y-192,54,8,3,'#26102f');
+  R(x-15,y-222,30,30,3,on?'#fff6b8':'#4d5a78');g.fillStyle='#26102f';g.fillRect(x-1,y-222,2,30);
+  g.beginPath();g.moveTo(x-22,y-221);g.quadraticCurveTo(x,y-256,x+22,y-221);g.fill();O(x,y-243,3,5,'#26102f'); }
+function dibujar(){ const s=cv.width/W;g.setTransform(s,0,0,s,0,0);
+  const q=g.createLinearGradient(0,0,0,H);q.addColorStop(0,niv.cielo[0]);q.addColorStop(1,niv.cielo[1]);g.fillStyle=q;g.fillRect(0,0,W,H);
+  g.globalAlpha=.2;O(W*.72-cam*.03,100,66,66,niv.astro);g.globalAlpha=1;O(W*.72-cam*.03,100,46,46,niv.astro);
+  g.globalAlpha=.35;for(let i=0;i<7;i++){const x=((i*173-cam*.12-t*4)%(W+200)+W+200)%(W+200)-100,y=50+i*47%120;R(x,y,90,12,6,'#fff');R(x+18,y-9,46,14,7,'#fff')}g.globalAlpha=1;
+  lomas(.2,250,28,niv.lejos);lomas(.45,305,20,niv.cerca);
+  g.save();g.translate(-cam,0);
+  g.fillStyle=niv.agua;g.beginPath();g.moveTo(cam,H);for(let x=cam;x<=cam+W+8;x+=8)g.lineTo(x,H-22+Math.sin(x/16+t*3)*3);g.lineTo(cam+W+8,H);g.fill();
+  faro();
+  let c0=0;for(const[a,h]of niv.suelo){ if(h&&(c0+a)*T>cam&&c0*T<cam+W){const x=c0*T,y=H-h*T,w=a*T;
+      g.fillStyle=niv.tierra;g.fillRect(x,y+6,w,H);
+      for(let i=0;i<a;i++)O(x+i*T+16,y+34+i*37%20,5,3,'#ffffff1c');
+      R(x,y,w,13,5,niv.pasto);for(let i=0;i<a*2;i++)O(x+i*16+8,y+11,7,5+i%3,niv.pasto);
+      R(x+4,y+2,w-8,3,2,'#ffffff55');
+      for(let i=1;i<a-1;i+=3)L([x+i*T+9,y+2,x+i*T+9,y-6,x+i*T+13+Math.sin(t*2+i)*2,y-11],niv.pasto,3)}
+    c0+=a}
+  for(const[a,h,l]of niv.tablas){const x=a*T,y=H-h*T;R(x,y,l*T,12,6,'#fff1e2');R(x+4,y+7,l*T-8,5,3,'#26102f33');for(let i=0;i<l;i++)O(x+i*T+16,y+14,9,5,niv.pasto)}
+  {const x=niv.farol*T+16,y=sueloY(niv.farol);R(x-2,y-46,4,46,2,'#26102f');if(farolOn){g.globalAlpha=.3;O(x,y-54,24,24,'#c8f560');g.globalAlpha=1}R(x-9,y-66,18,22,6,'#26102f');R(x-6,y-63,12,16,4,farolOn?'#c8f560':'#7b6a86')}
+  for(const l of luces)if(l.ok){const y=l.y+Math.sin(t*4+l.x)*3;g.fillStyle='#fff';g.beginPath();g.moveTo(l.x,y-11);g.quadraticCurveTo(l.x+11,y+2,l.x,y+8);g.quadraticCurveTo(l.x-11,y+2,l.x,y-11);g.fill();O(l.x,y+2,3.5,4,'#a6dc2f')}
+  bichos.forEach(escarabajo);luciernaga();
+  for(const p of chispas){g.globalAlpha=Math.min(1,p.v*2);O(p.x,p.y,3,3,p.color)}g.globalAlpha=1;
+  g.restore(); }
+
+/* ---------- controles ---------- */
+const MAPA={ArrowLeft:'izq',KeyA:'izq',ArrowRight:'der',KeyD:'der',ArrowUp:'salto',KeyW:'salto',Space:'salto'};
+const pulsar=(k,v)=>{if(k==='salto'&&v&&!tecla.salto)buffer=.12;tecla[k]=v};
+const soltar=()=>{tecla.izq=tecla.der=tecla.salto=false};
+function jugar(){ try{ac??=new AudioContext();ac.resume()}catch{}
+  if(estado==='fin'){vidas=3;puntos=0;cargar(0)}
+  estado='juego';soltar();buffer=0;$('panel').hidden=true;$('ir').blur(); }
+function pausar(){ if(estado==='juego'){estado='pausa';panel('Pausa','El faro te espera.','Seguir')} else if(estado==='pausa')jugar(); }
+addEventListener('keydown',e=>{ if(e.ctrlKey||e.metaKey||e.altKey)return;
+  if(e.code==='KeyP'||e.code==='Escape'){if(!e.repeat)pausar();return}
+  const k=MAPA[e.code];if(!k||(e.code==='Space'&&e.target.tagName==='BUTTON'))return;
+  e.preventDefault();
+  if(estado==='juego'){if(!e.repeat)pulsar(k,true)} else if(e.code==='Space'&&!e.repeat&&estado!=='gana')jugar(); });
+addEventListener('keyup',e=>{const k=MAPA[e.code];if(k)tecla[k]=false});
+addEventListener('blur',()=>{soltar();if(estado==='juego')pausar()});
+for(const b of document.querySelectorAll('[data-k]')){
+  b.onpointerdown=e=>{e.preventDefault();pulsar(b.dataset.k,true)};
+  b.onpointerup=b.onpointercancel=b.onpointerleave=()=>tecla[b.dataset.k]=false;
+  b.oncontextmenu=e=>e.preventDefault(); }
+$('ir').onclick=jugar;
+$('pausa').onclick=e=>{pausar();e.currentTarget.blur()};
+$('son').onclick=e=>{sonido=!sonido;e.currentTarget.textContent='Sonido: '+(sonido?'sí':'no');e.currentTarget.setAttribute('aria-pressed',sonido);e.currentTarget.blur()};
+
+const ro=new ResizeObserver(()=>{const d=Math.min(2,devicePixelRatio||1);cv.width=cv.clientWidth*d;cv.height=cv.clientHeight*d;dibujar()});
+function empezar(d){ if(d&&d.vidas>0&&NIVELES[d.n]){vidas=d.vidas;puntos=d.puntos;cargar(d.n)}else cargar(0);
+  panel('Enciende el faro','Eres una luciérnaga que aún no sabe volar. Junta gotas de luz, salta sobre los escarabajos y no caigas al agua.','Jugar');
+  ro.observe(cv);
+  let ant=performance.now(),acum=0;
+  requestAnimationFrame(function ciclo(a){acum+=Math.min(.1,Math.max(0,(a-ant)/1000));ant=a;while(acum>=1/120){paso(1/120);acum-=1/120}dibujar();requestAnimationFrame(ciclo)}); }
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({n,vidas,puntos:base}));
+window.juego={paso,pulsar,cargar,dibujar,sueloY,T,ver:()=>({J,bichos,n,vidas,puntos,estado,cam})}; // para pruebas
+hot?.ready?hot.ready(empezar):empezar(hot?.data);
+}
+</script></body></html>
